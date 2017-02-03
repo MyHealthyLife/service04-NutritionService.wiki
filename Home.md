@@ -1,7 +1,7 @@
 # Nutrition Service
 ## API documentation:
-- readFoods()
-- readFoodById(long foodId)
+- readFoodList()
+- readFood(long foodId)
 - createFood(Food food)
 - updateFood(Food food)
 - deleteFood(long foodId)
