@@ -8,5 +8,6 @@
 - createType(Type type)
 - updateType(Type type)
 - deleteType(long typeId)
+- readFoodTypeList()
 - findFoodByType(String typeName)
 - findFoodByTypeFiltered(String typeName, int maxCal)
