@@ -110,3 +110,24 @@ It will eventually return a list of Food objects that match the search
 *Input parameters*:
 - **typeName**: The name of the type the user wants to use to filter the search of the Food objects
 - **maxCal**: The maximum number of calories a food has to have in order to match the search
+
+
+##Object description:
+
+- <a name="food"></a>**Food**:
+
+This object represent a single food and contains:
+
+- the id (identifier) of the food;
+- the name of the food;
+- the calories related to that sentence;
+- the [FoodType](#foodtype) reference for the type related to the food;
+
+***
+
+- <a name="foodtype"></a>**FoodType**:
+
+This object represents the type related to a food and contains:
+
+- the id (identifier) of the type;
+- the category of the type;
