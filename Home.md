@@ -102,7 +102,7 @@ It will eventually return a list of Food objects that match the search
 
 ***
 
-- findFoodByTypeFiltered(String typeName, int maxCal):
+- findFoodByTypeFiltered(String typeName, Integer maxCal):
 
 Given as input the string representation of the name of the [FoodType](#foodtype) object and the maximum calories it performs a search in the database and retrieves all the [Food](#food) objects that have that particular type already setted and are within the calories limit.
 It will eventually return a list of Food objects that match the search
@@ -111,6 +111,17 @@ It will eventually return a list of Food objects that match the search
 - **typeName**: The name of the type the user wants to use to filter the search of the Food objects
 - **maxCal**: The maximum number of calories a food has to have in order to match the search
 
+***
+
+- findFoodByTypeFilteredByCalories(Integer maxCal):
+
+Given as input the maximum calories a food should have, it performs a search in the database and retrieves all the [Food](#food) objects that are within the calories limit.
+It will eventually return a list of Food objects that match the search
+
+*Input parameters*:
+- **maxCal**: The maximum number of calories a food has to have in order to match the search
+
+***
 
 ##Object description:
 
