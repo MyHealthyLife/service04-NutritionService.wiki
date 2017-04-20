@@ -1,4 +1,4 @@
-# Nutrition Service
+﻿# Nutrition Service
 
 This service provides some useful tools to retrieve different foods to organize the meals of the user, in order to have a correct caloric intake. Every food has a type, so to organize every food set in the service and be able to retrieve easily certain type of foods. For instance, the service can be used from the upper layers to provide balanced daily meals by searching for foods that can provide more or less energy for the activities the user just made.
 This service exposes a series of methods to read and update the sentences (and their types) through a *SOAP* interface.
@@ -123,7 +123,7 @@ It will eventually return a list of Food objects that match the search
 
 ***
 
-##Object description:
+## Object description:
 
 - <a name="food"></a>**Food**:
 
@@ -134,6 +134,33 @@ This object represent a single food and contains:
 - the calories related to that sentence;
 - the [FoodType](#foodtype) reference for the type related to the food;
 
+The *Food* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+
+  <xs:element name="food" type="food"/>
+
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+
 ***
 
 - <a name="foodtype"></a>**FoodType**:
@@ -142,3 +169,21 @@ This object represents the type related to a food and contains:
 
 - the id (identifier) of the type;
 - the category of the type;
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+
+  <xs:element name="foodType" type="foodType"/>
+
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
